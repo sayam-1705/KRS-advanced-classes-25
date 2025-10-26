@@ -1,28 +1,38 @@
 import mongoose from "mongoose";
 
 const journalSchema = new mongoose.Schema({
-  title:{
-    type:String,
-    required: true
+  title: {
+    type: String,
+    required: true,
   },
   date: {
     type: Date,
-    required:true
+    required: true,
   },
   content: {
-    type:String,
-    required:true
+    type: String,
+    required: true,
   },
-  mood:{
-    type:String,
-    required:true,
-    enum:["happy", "sad", "neutral", "angry", "awesome", "tired", "confused", "scared"]
+  mood: {
+    type: String,
+    required: true,
+    enum: [
+      "happy",
+      "sad",
+      "neutral",
+      "angry",
+      "awesome",
+      "tired",
+      "confused",
+      "scared",
+    ],
   },
-  userId:{
+  userId: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "User",
-    required: true
-  }
-})
+    required: true,
+  },
+});
 
-export default mongoose.models.Journal || mongoose.model("Journal", journalSchema);
+export default mongoose.models.Journal ||
+  mongoose.model("Journal", journalSchema);

@@ -9,14 +9,14 @@ export const reqSchema = z.object({
   content: z.string().optional(),
   mood: z
     .enum([
-      "Awesome",
-      "Happy",
-      "Neutral",
-      "Sad",
-      "Angry",
-      "Tired",
-      "Scared",
-      "Confused",
+      "happy",
+      "sad",
+      "neutral",
+      "angry",
+      "awesome",
+      "tired",
+      "confused",
+      "scared",
     ])
     .optional(),
   date: z.string().optional(),
@@ -47,11 +47,14 @@ export async function PUT(
     const body = await req.json();
 
     const parsedBody = reqSchema.safeParse(body);
-    if (!parsedBody.success)
+    if (!parsedBody.success) {
+      console.log(parsedBody.error);
+
       return NextResponse.json(
         { message: "Invalid request data" },
         { status: 400 }
       );
+    }
 
     const journal = await Journal.findById(journalId);
     if (!journal)

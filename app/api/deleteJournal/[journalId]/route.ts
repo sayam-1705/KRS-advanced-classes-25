@@ -19,13 +19,15 @@ export async function DELETE(
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
     const journalId = params.journalId;
+    console.log(journalId);
+
     if (!journalId)
       return NextResponse.json(
         { error: "Journal ID is required" },
         { status: 400 }
       );
 
-    const journal = await Journal.findOne({ journalId });
+    const journal = await Journal.findOne({ _id: journalId });
     if (!journal)
       return NextResponse.json({ error: "Journal not found" }, { status: 404 });
 
